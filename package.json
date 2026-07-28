@@ -1,0 +1,24 @@
+{
+  "name": "pulse-craft-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack mobile application monorepo for PulseCraft AI Fitness & Social Community",
+  "workspaces": [
+    "mobile",
+    "backend",
+    "admin-dashboard",
+    "shared"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:mobile": "npm --workspace=mobile run start",
+    "dev:admin": "npm --workspace=admin-dashboard run dev",
+    "build:all": "npm run build --workspaces",
+    "test:backend": "npm --workspace=backend test",
+    "db:migrate": "npm --workspace=backend run db:migrate",
+    "db:seed": "npm --workspace=backend run db:seed"
+  },
+  "keywords": ["react-native", "expo", "express", "prisma", "postgresql", "redis", "typescript", "fullstack"],
+  "author": "PulseCraft Team",
+  "license": "MIT"
+}

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseCraft — Full-Stack Application Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0B0F19;
+      --card-bg: rgba(18, 24, 38, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --primary: #8B5CF6;
+      --primary-glow: rgba(139, 92, 246, 0.4);
+      --secondary: #06B6D4;
+      --accent: #F43F5E;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --success: #10B981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, #151A28 0%, #0B0F19 90%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(11, 15, 25, 0.8);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    .logo-text h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .mode-switcher {
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .mode-btn {
+      padding: 0.5rem 1.25rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .main-container {
+      flex: 1;
+      display: flex;
+      padding: 2rem;
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Mobile Emulator Frame */
+    .mobile-frame-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .phone-mockup {
+      width: 380px;
+      height: 760px;
+      background: #090D16;
+      border: 10px solid #1E293B;
+      border-radius: 48px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(139, 92, 246, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .notch {
+      width: 140px;
+      height: 24px;
+      background: #1E293B;
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      z-index: 50;
+    }
+
+    .screen-header {
+      padding: 2.25rem 1.25rem 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .screen-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+    }
+
+    .bottom-nav {
+      height: 64px;
+      background: #0F172A;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+    }
+
+    .nav-icon { font-size: 1.2rem; }
+
+    /* Component Widgets inside phone */
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pill-badge {
+      background: rgba(139, 92, 246, 0.15);
+      color: #C4B5FD;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .pro-badge {
+      background: linear-gradient(135deg, #F59E0B, #EC4899);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .workout-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-bottom: 0.5rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Right Panel — Architecture & API Inspector */
+    .sidebar-panel {
+      width: 450px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .panel-box {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .api-log {
+      background: #050811;
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: #38BDF8;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    /* Web Admin View */
+    .admin-view {
+      display: none;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .admin-card {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      padding: 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    th { color: var(--text-muted); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-group">
+      <div class="logo-badge">⚡</div>
+      <div class="logo-text">
+        <h1>PulseCraft</h1>
+        <div style="font-size: 0.75rem; color: var(--text-muted);">Full-Stack Mobile App & API Suite</div>
+      </div>
+    </div>
+    <div class="mode-switcher">
+      <button class="mode-btn active" id="btn-view-mobile" onclick="switchView('mobile')">📱 Mobile View</button>
+      <button class="mode-btn" id="btn-view-admin" onclick="switchView('admin')">🖥️ Admin Portal</button>
+    </div>
+  </header>
+
+  <div class="main-container">
+
+    <!-- MOBILE VIEW -->
+    <div id="wrapper-mobile" style="display: flex; width: 100%; gap: 2rem;">
+      <div class="mobile-frame-wrapper">
+        <div class="phone-mockup">
+          <div class="notch"></div>
+          
+          <div class="screen-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-weight: 700; font-size: 0.9rem;" id="tab-title">Home</span>
+              <span class="pro-badge">PRO</span>
+            </div>
+            <span style="font-size: 0.8rem; color: var(--success);" id="status-indicator">🟢 Online</span>
+          </div>
+
+          <div class="screen-content" id="screen-container">
+            <!-- Dynamic Tab Content Rendered via JS -->
+          </div>
+
+          <div class="bottom-nav">
+            <div class="nav-item active" onclick="setTab('home')">
+              <span class="nav-icon">🏠</span>
+              <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="setTab('workouts')">
+              <span class="nav-icon">🏋️</span>
+              <span>Workouts</span>
+            </div>
+            <div class="nav-item" onclick="setTab('feed')">
+              <span class="nav-icon">🔥</span>
+              <span>Feed</span>
+            </div>
+            <div class="nav-item" onclick="setTab('profile')">
+              <span class="nav-icon">👤</span>
+              <span>Profile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR INFO PANEL -->
+      <div class="sidebar-panel">
+        <div class="panel-box">
+          <div class="panel-title">🛠️ Active Stack Details</div>
+          <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+            • <b>Mobile App:</b> React Native (Expo) + Zustand State<br>
+            • <b>Backend API:</b> Express + TypeScript + Prisma ORM<br>
+            • <b>Authentication:</b> JWT Access (15m) / Refresh Tokens (7d)<br>
+            • <b>Database:</b> PostgreSQL + Redis Caching<br>
+            • <b>Monorepo Root:</b> <code style="color: var(--secondary);">/scratch/pulse-craft</code>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-title">⚡ Live REST API Inspector</div>
+          <div class="api-log" id="api-logger">
+            [10:49:12] GET /api/v1/auth/me -> 200 OK<br>
+            [10:49:15] GET /api/v1/workouts -> 200 OK (2 sessions)<br>
+            [10:49:18] GET /api/v1/feed -> 200 OK (2 posts)
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-title">🔌 Fast Actions</div>
+          <div style="display: flex; gap: 0.5rem; flex-direction: column;">
+            <button class="btn-primary" onclick="simulateNewWorkout()">+ Log Test Workout (POST /workouts)</button>
+            <button class="btn-primary" style="background: rgba(255,255,255,0.06); color: white;" onclick="toggleOfflineMode()">📡 Toggle Offline Mode</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div id="wrapper-admin" class="admin-view">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2>PulseCraft Platform Analytics & Admin</h2>
+        <span class="pill-badge">System Status: Healthy</span>
+      </div>
+
+      <div class="admin-grid">
+        <div class="admin-card">
+          <div style="color: var(--text-muted); font-size: 0.8rem;">Total Users</div>
+          <div style="font-size: 1.8rem; font-weight: 700; margin-top: 4px;">12,840</div>
+          <div style="color: var(--success); font-size: 0.75rem; margin-top: 4px;">+14% this week</div>
+        </div>
+        <div class="admin-card">
+          <div style="color: var(--text-muted); font-size: 0.8rem;">Active Sessions Today</div>
+          <div style="font-size: 1.8rem; font-weight: 700; margin-top: 4px;">3,420</div>
+          <div style="color: var(--primary); font-size: 0.75rem; margin-top: 4px;">Peak load: 45 req/s</div>
+        </div>
+        <div class="admin-card">
+          <div style="color: var(--text-muted); font-size: 0.8rem;">Pro Athletes</div>
+          <div style="font-size: 1.8rem; font-weight: 700; margin-top: 4px;">1,850</div>
+          <div style="color: var(--secondary); font-size: 0.75rem; margin-top: 4px;">$18.5k MRR</div>
+        </div>
+        <div class="admin-card">
+          <div style="color: var(--text-muted); font-size: 0.8rem;">Workouts Completed</div>
+          <div style="font-size: 1.8rem; font-weight: 700; margin-top: 4px;">89,400</div>
+          <div style="color: var(--accent); font-size: 0.75rem; margin-top: 4px;">1.4M kcal burned</div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">👥 Recent Platform Registrations</div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Streak</th>
+                <th>Joined</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>usr-8921</code></td>
+                <td>Alex Morgan</td>
+                <td>alex.runner@example.com</td>
+                <td><span class="pro-badge">ATHLETE_PRO</span></td>
+                <td>14 Days</td>
+                <td>2026-07-15</td>
+              </tr>
+              <tr>
+                <td><code>usr-8922</code></td>
+                <td>Sarah Jenkins</td>
+                <td>sarah.fit@example.com</td>
+                <td><span class="pill-badge">USER</span></td>
+                <td>7 Days</td>
+                <td>2026-07-20</td>
+              </tr>
+              <tr>
+                <td><code>usr-8923</code></td>
+                <td>Marcus Vance</td>
+                <td>marcus.v@example.com</td>
+                <td><span class="pro-badge">ATHLETE_PRO</span></td>
+                <td>22 Days</td>
+                <td>2026-07-22</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let currentTab = 'home';
+    let isOffline = false;
+    let workoutCount = 2;
+
+    const tabs = {
+      home: `
+        <div class="stat-card" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.2));">
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Welcome back, Alex!</div>
+          <div style="font-size: 1.4rem; font-weight: 700; margin-top: 4px;">🔥 14-Day Workout Streak</div>
+          <div style="font-size: 0.75rem; color: #A7F3D0; margin-top: 6px;">Daily Calorie Goal: 2,800 kcal (82% reached)</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">This Week</div>
+            <div style="font-size: 1.25rem; font-weight: 700; margin-top: 4px;">5 Sessions</div>
+          </div>
+          <div class="stat-card">
+            <div style="font-size: 0.75rem; color: var(--text-muted);">Burned</div>
+            <div style="font-size: 1.25rem; font-weight: 700; margin-top: 4px; color: var(--accent);">2,450 kcal</div>
+          </div>
+        </div>
+
+        <div style="font-weight: 700; font-size: 0.85rem; margin: 1rem 0 0.5rem 0;">Recent Activity</div>
+        <div class="workout-item">
+          <div style="font-size: 0.85rem; font-weight: 600;">Morning Upper Body Hypertrophy</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">52 mins • 480 kcal • Strength</div>
+        </div>
+        <div class="workout-item" style="border-left-color: var(--secondary);">
+          <div style="font-size: 0.85rem; font-weight: 600;">HIIT Sprints & Core Blast</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">30 mins • 350 kcal • Extreme</div>
+        </div>
+      `,
+
+      workouts: `
+        <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 0.75rem;">Active Workout Session</div>
+        <div class="stat-card" style="border-color: var(--primary);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 700; font-size: 1rem;">Bench & Upper Push</span>
+            <span class="pill-badge">00:42:15</span>
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Target: Chest, Shoulders, Triceps</div>
+          <button class="btn-primary" style="margin-top: 1rem;" onclick="simulateNewWorkout()">Finish & Log Workout</button>
+        </div>
+
+        <div style="font-weight: 700; font-size: 0.85rem; margin: 1rem 0 0.5rem 0;">Exercise Guide</div>
+        <div class="stat-card">
+          <div style="font-weight: 600; font-size: 0.85rem;">1. Barbell Bench Press</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">4 Sets × 10 Reps • 85 kg</div>
+        </div>
+        <div class="stat-card">
+          <div style="font-weight: 600; font-size: 0.85rem;">2. Incline Dumbbell Flyes</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">3 Sets × 12 Reps • 22 kg</div>
+        </div>
+      `,
+
+      feed: `
+        <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 0.75rem;">Community Workout Feed</div>
+        <div class="stat-card">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <div style="width: 32px; height: 32px; border-radius: 50%; background: #475569; display: flex; align-items: center; justify-content: center; font-weight: 700;">AM</div>
+            <div>
+              <div style="font-size: 0.8rem; font-weight: 700;">Alex Morgan <span class="pro-badge">PRO</span></div>
+              <div style="font-size: 0.65rem; color: var(--text-muted);">2 hours ago</div>
+            </div>
+          </div>
+          <div style="font-size: 0.8rem; line-height: 1.4;">Crushed a 52-minute chest & back session! 85kg bench press personal best today. Keep pushing everyone! 💪🔥</div>
+          <div style="display: flex; gap: 1rem; margin-top: 10px; font-size: 0.75rem; color: var(--text-muted);">
+            <span>❤️ 24 Likes</span>
+            <span>💬 5 Comments</span>
+          </div>
+        </div>
+      `,
+
+      profile: `
+        <div class="stat-card" style="text-align: center;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); margin: 0 auto 8px auto; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800;">AM</div>
+          <div style="font-weight: 700; font-size: 1rem;">Alex Morgan</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted);">alex.runner@example.com</div>
+          <div style="margin-top: 8px;"><span class="pro-badge">ATHLETE PRO SUBSCRIBER</span></div>
+        </div>
+        <div class="stat-card">
+          <div style="font-size: 0.8rem; font-weight: 600;">Fitness Goal</div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Endurance & Strength Building</div>
+        </div>
+      `
+    };
+
+    function setTab(tabName) {
+      currentTab = tabName;
+      document.getElementById('screen-container').innerHTML = tabs[tabName];
+      document.getElementById('tab-title').innerText = tabName.charAt(0).toUpperCase() + tabName.slice(1);
+      
+      const items = document.querySelectorAll('.nav-item');
+      items.forEach((item, idx) => {
+        const names = ['home', 'workouts', 'feed', 'profile'];
+        item.classList.toggle('active', names[idx] === tabName);
+      });
+      logApi(`GET /api/v1/${tabName === 'home' ? 'workouts' : tabName} -> 200 OK`);
+    }
+
+    function switchView(view) {
+      document.getElementById('wrapper-mobile').style.display = view === 'mobile' ? 'flex' : 'none';
+      document.getElementById('wrapper-admin').style.display = view === 'admin' ? 'block' : 'none';
+      document.getElementById('btn-view-mobile').classList.toggle('active', view === 'mobile');
+      document.getElementById('btn-view-admin').classList.toggle('active', view === 'admin');
+    }
+
+    function logApi(msg) {
+      const logger = document.getElementById('api-logger');
+      const time = new Date().toLocaleTimeString();
+      logger.innerHTML = `[${time}] ${msg}<br>` + logger.innerHTML;
+    }
+
+    function simulateNewWorkout() {
+      workoutCount++;
+      logApi(`POST /api/v1/workouts -> 201 Created (Session #wk-${workoutCount})`);
+      alert(`Workout Session #wk-${workoutCount} saved successfully! Synced with Backend API & Prisma DB.`);
+    }
+
+    function toggleOfflineMode() {
+      isOffline = !isOffline;
+      const status = document.getElementById('status-indicator');
+      status.innerText = isOffline ? '🔴 Offline (Caching)' : '🟢 Online';
+      status.style.color = isOffline ? '#F43F5E' : '#10B981';
+      logApi(isOffline ? '⚠️ Network Disconnected: Local Queue Active' : '🔄 Network Reconnected: Syncing Offline Queue');
+    }
+
+    // Initial render
+    setTab('home');
+  </script>
+</body>
+</html>
